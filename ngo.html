@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receiver Dashboard | MealBridge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== Navbar ===================== -->
+  <header class="masthead sticky top-0 z-20">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center justify-between gap-3" aria-label="Main">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">MealBridge</a>
+        <span class="badge-teal hidden sm:inline-flex">✓ Verified Receiver</span>
+      </div>
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="ngoNameDisplay" class="truncate text-sm font-bold text-emerald-50 max-w-[8rem] sm:max-w-xs"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary whitespace-nowrap !py-2 !px-3.5 !text-sm">Sign Out</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Shown until the account check in ngo.js has passed -->
+  <p id="guardMessage" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center text-emerald-50 font-semibold" role="status">
+    Checking your account…
+  </p>
+
+  <main id="dashboard" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 lg:py-10">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Receiver Dashboard</h1>
+        <p class="mt-1 text-sm sm:text-base text-emerald-100/90">Claim surplus food nearby and collect it before the deadline.</p>
+      </div>
+      <span class="badge-teal">Shivamogga Network</span>
+    </div>
+
+    <!-- ===================== Impact summary ===================== -->
+    <dl class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="card p-5">
+        <dt class="text-xs font-bold uppercase tracking-wider text-[#065F46]">Live Available Meals in Shivamogga</dt>
+        <dd id="statAvailableCount" class="mt-1.5 text-3xl font-extrabold text-[#059669]">0</dd>
+      </div>
+      <div class="card p-5">
+        <dt class="text-xs font-bold uppercase tracking-wider text-[#065F46]">Active Claims Assigned to Us</dt>
+        <dd id="statMyClaimsCount" class="mt-1.5 text-3xl font-extrabold text-[#1C1917]">0</dd>
+      </div>
+      <div class="card p-5">
+        <dt class="text-xs font-bold uppercase tracking-wider text-[#065F46]">Total Servings Rescued by Us</dt>
+        <dd id="statRescuedServings" class="mt-1.5 text-3xl font-extrabold text-[#065F46]">0</dd>
+      </div>
+    </dl>
+
+    <!-- Claim results and errors -->
+    <div id="pageAlert" class="alert hidden mt-6 scroll-mt-24" role="alert"></div>
+
+    <!-- ===================== Available food ===================== -->
+    <section class="mt-8" aria-labelledby="available-title">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 id="available-title" class="text-xl font-extrabold text-white">Live Available Surplus Food in Shivamogga</h2>
+        <!-- Filter pills; ngo.js sets the active colours -->
+        <div id="foodFilter" class="flex gap-2" role="group" aria-label="Filter by food type">
+          <button type="button" data-filter="All" aria-pressed="true" class="px-4 py-1.5 rounded-full border text-sm font-bold">All</button>
+          <button type="button" data-filter="Veg" aria-pressed="false" class="px-4 py-1.5 rounded-full border text-sm font-bold">Veg</button>
+          <button type="button" data-filter="Non-Veg" aria-pressed="false" class="px-4 py-1.5 rounded-full border text-sm font-bold">Non-Veg</button>
+        </div>
+      </div>
+      <div id="availableFeed" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        <p class="card p-5 text-sm text-[#4B5563]">Loading available food…</p>
+      </div>
+    </section>
+
+    <!-- ===================== Our pickups ===================== -->
+    <section class="mt-10" aria-labelledby="claims-title">
+      <h2 id="claims-title" class="text-xl font-extrabold text-white">Our Claimed &amp; Completed Pickups</h2>
+      <div id="myClaimsFeed" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        <p class="card p-5 text-sm text-[#4B5563]">Loading your pickups…</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/ngo.js"></script>
+</body>
+</html>

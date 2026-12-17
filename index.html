@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealBridge | Surplus food donation in Shivamogga</title>
+  <meta name="description" content="MealBridge connects hostel messes, PGs and canteens in Shivamogga with verified Vruddhashramas, orphanages and food banks." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== Navbar ===================== -->
+  <header class="masthead sticky top-0 z-20">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center justify-between gap-3" aria-label="Main">
+      <a href="./index.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#D1FAE5] text-[#065F46] tracking-wide truncate">
+        Shivamogga Food Rescue • UN SDGs 2 &amp; 12
+      </a>
+      <div class="flex items-center gap-4 sm:gap-7 text-sm shrink-0">
+        <a href="#how-it-works" class="nav-link whitespace-nowrap hidden sm:inline">How It Works</a>
+        <button type="button" id="navSignInBtn" class="btn btn-primary whitespace-nowrap !py-2 !px-4 !text-sm">
+          Sign In / Register
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== Centered Hero ===================== -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12 lg:pt-20 lg:pb-16 text-center" aria-labelledby="hero-title">
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-md border border-white/25 text-[#D1FAE5]">
+          UN SDG 2: Zero Hunger
+        </span>
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-md border border-white/25 text-[#D1FAE5]">
+          UN SDG 12: Responsible Consumption
+        </span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title mt-6 text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.04]">
+        MealBridge
+      </h1>
+
+      <p class="mt-5 text-lg sm:text-xl leading-relaxed text-emerald-50/95 max-w-2xl mx-auto">
+        Connecting college hostel messes, PGs, and local canteens in Shivamogga with
+        verified Vruddhashramas, orphanages, and food banks so surplus fresh meals reach
+        people in need instead of going to waste.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button type="button" id="heroDonateBtn" class="btn btn-primary w-full sm:w-auto !px-7 !py-3.5 text-base">
+          Donate Surplus Food
+        </button>
+        <button type="button" id="heroClaimBtn" class="btn btn-hero-glass w-full sm:w-auto !px-7 !py-3.5 text-base">
+          Claim for Shelter / NGO
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== Shivamogga Community Impact Strip ===================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-8" aria-label="Shivamogga Community Impact">
+      <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="card card-hover p-6 text-center">
+          <span class="badge-teal">Zero Food Waste</span>
+          <p class="mt-3 text-3xl font-extrabold text-[#065F46]">Meals Rescued</p>
+          <p class="mt-1.5 text-sm text-[#4B5563]">Freshly prepared surplus redirected safely before pickup deadlines expire.</p>
+        </div>
+        <div class="card card-hover p-6 text-center">
+          <span class="badge-teal">Supply Network</span>
+          <p class="mt-3 text-3xl font-extrabold text-[#065F46]">Verified Hostel &amp; PG Donors</p>
+          <p class="mt-1.5 text-sm text-[#4B5563]">College messes, student hostels, and canteens across Shivamogga.</p>
+        </div>
+        <div class="card card-hover p-6 text-center">
+          <span class="badge-teal">Trusted Receivers</span>
+          <p class="mt-3 text-3xl font-extrabold text-[#065F46]">Verified Shelters &amp; Vruddhashramas</p>
+          <p class="mt-1.5 text-sm text-[#4B5563]">Admin-approved orphanages, senior homes, and community food banks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How MealBridge Works ===================== -->
+    <section id="how-it-works" class="py-14 lg:py-20" aria-labelledby="how-title">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#065F46]">
+            Simple 3-Step Rescue
+          </p>
+          <h2 id="how-title" class="mt-4 text-3xl sm:text-5xl font-extrabold text-white">How MealBridge Works</h2>
+          <p class="mt-3 text-emerald-50/90 text-base sm:text-lg">
+            From surplus kitchen batches to community dining tables in minutes.
+          </p>
+        </div>
+
+        <ol class="mt-10 grid md:grid-cols-3 gap-5">
+          <li class="card card-hover p-6">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3 class="mt-4 text-lg font-extrabold text-[#065F46]">Donor Lists Surplus</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">A verified mess, PG, or canteen posts dish details, servings count, and a safe pickup deadline.</p>
+          </li>
+          <li class="card card-hover p-6">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3 class="mt-4 text-lg font-extrabold text-[#065F46]">Instant WhatsApp Alert</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">One-tap <code class="font-semibold text-[#065F46]">wa.me</code> notifications alert nearby verified receivers right away.</p>
+          </li>
+          <li class="card card-hover p-6">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3 class="mt-4 text-lg font-extrabold text-[#065F46]">Verified NGO Claims &amp; Picks Up</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">An approved shelter claims atomically, coordinates pickup via WhatsApp, and serves fresh meals.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <p><span class="text-base font-extrabold text-white mr-2">MealBridge</span> VTU 1BCP308 project · Shivamogga, Karnataka</p>
+      <p class="flex flex-wrap gap-2">
+        <span class="badge-teal">SDG 2: Zero Hunger</span>
+        <span class="badge-teal !whitespace-normal">SDG 12: Responsible Consumption and Production</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== Glassmorphic Auth Modal ===================== -->
+  <div id="authModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <section id="join" class="card modal-card w-full max-w-md p-6 sm:p-8 relative" aria-label="Sign in or register">
+      <button type="button" id="closeAuthModal" class="absolute top-4 right-4 w-9 h-9 rounded-full inline-flex items-center justify-center text-xl font-bold text-[#065F46] bg-[#D1FAE5]/70 hover:bg-[#D1FAE5] transition-colors" aria-label="Close sign in modal">
+        &times;
+      </button>
+
+      <div class="pr-10">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h2 id="auth-modal-title" class="text-2xl sm:text-3xl font-extrabold text-[#065F46]">Member access</h2>
+          <span class="badge-teal">Verified Only</span>
+        </div>
+        <p class="mt-1 mb-5 text-sm text-[#4B5563]">For donors and receivers in Shivamogga.</p>
+      </div>
+
+      <noscript>
+        <p class="alert alert-warning mb-4">Please enable JavaScript to sign in or register.</p>
+      </noscript>
+
+      <div id="auth-main-panel">
+        <!-- Google Sign-In -->
+        <button type="button" id="google-signin-btn" class="btn btn-google w-full" disabled>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div id="google-auth-alert" class="alert hidden mt-3" role="alert"></div>
+
+        <div class="auth-divider" aria-hidden="true"><span>or</span></div>
+
+        <div class="flex mb-6" role="tablist">
+          <button type="button" id="tab-login" class="tab-btn" role="tab" aria-selected="true" aria-controls="login-form">Login</button>
+          <button type="button" id="tab-register" class="tab-btn" role="tab" aria-selected="false" aria-controls="register-form">Register</button>
+        </div>
+
+        <!-- Login -->
+        <form id="login-form" class="space-y-4" role="tabpanel" aria-labelledby="tab-login">
+          <div>
+            <label for="login-email" class="field-label">Email</label>
+            <input id="login-email" name="email" type="email" class="field-input" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="login-password" class="field-label">Password</label>
+            <input id="login-password" name="password" type="password" class="field-input" autocomplete="current-password" required />
+          </div>
+          <div id="login-alert" class="alert hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary w-full" disabled>Sign In</button>
+        </form>
+
+        <!-- Register -->
+        <form id="register-form" class="space-y-4 hidden" role="tabpanel" aria-labelledby="tab-register">
+          <div>
+            <label for="reg-name" class="field-label">Organization / Mess Name</label>
+            <input id="reg-name" name="name" type="text" class="field-input" autocomplete="organization" maxlength="100" required />
+          </div>
+          <div>
+            <label for="reg-role" class="field-label">Role</label>
+            <select id="reg-role" name="role" class="field-input" required>
+              <option value="" disabled selected>Select your role</option>
+              <option value="donor">Donor - Hostel/PG/Canteen</option>
+              <option value="ngo">Receiver - Verified NGO/Vruddhashrama</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-phone" class="field-label">Phone Number</label>
+            <input id="reg-phone" name="phone" type="tel" class="field-input" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" required />
+          </div>
+          <div>
+            <label for="reg-address" class="field-label">Full Address in Shivamogga</label>
+            <textarea id="reg-address" name="address" rows="3" class="field-input" autocomplete="street-address" maxlength="300" placeholder="Building, street, area, PIN code" required></textarea>
+          </div>
+          <div>
+            <label for="reg-email" class="field-label">Email</label>
+            <input id="reg-email" name="email" type="email" class="field-input" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="reg-password" class="field-label">Password</label>
+            <input id="reg-password" name="password" type="password" class="field-input" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+          </div>
+          <div id="register-alert" class="alert hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary w-full" disabled>Create Account</button>
+        </form>
+      </div>
+
+      <!-- Inline Profile Completion for First-Time Google Users -->
+      <form id="google-profile-form" class="space-y-4 hidden" aria-label="Complete Google profile">
+        <div class="p-3.5 rounded-lg bg-[#D1FAE5]/70 border border-[#059669]/25">
+          <p class="text-sm font-bold text-[#065F46]">Complete Your Organization Profile</p>
+          <p class="mt-0.5 text-xs text-[#064E3B]">Your Google account is connected. Add your organization details for Admin verification.</p>
+        </div>
+        <div>
+          <label for="gprof-name" class="field-label">Organization / Mess Name</label>
+          <input id="gprof-name" name="name" type="text" class="field-input" maxlength="100" required />
+        </div>
+        <div>
+          <label for="gprof-email" class="field-label">Google Email</label>
+          <input id="gprof-email" name="email" type="email" class="field-input bg-slate-100 text-slate-600 cursor-not-allowed" readonly required />
+        </div>
+        <div>
+          <label for="gprof-role" class="field-label">Role</label>
+          <select id="gprof-role" name="role" class="field-input" required>
+            <option value="" disabled selected>Select your role</option>
+            <option value="donor">Donor - Hostel/PG/Canteen</option>
+            <option value="ngo">Receiver - Verified NGO/Vruddhashrama</option>
+          </select>
+        </div>
+        <div>
+          <label for="gprof-phone" class="field-label">10-Digit Indian Phone Number (WhatsApp)</label>
+          <input id="gprof-phone" name="phone" type="tel" class="field-input" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" required />
+        </div>
+        <div>
+          <label for="gprof-address" class="field-label">Organization Address in Shivamogga</label>
+          <textarea id="gprof-address" name="address" rows="3" class="field-input" autocomplete="street-address" maxlength="300" placeholder="Building, street, area, PIN code" required></textarea>
+        </div>
+        <div id="google-profile-alert" class="alert hidden" role="alert"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" class="btn btn-primary flex-1" disabled>Submit for Verification</button>
+          <button type="button" id="google-profile-cancel" class="btn btn-secondary">Back</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="./js/auth.js"></script>
+  <script>
+    (() => {
+      const modal = document.getElementById('authModal');
+      const closeBtn = document.getElementById('closeAuthModal');
+      const mainPanel = document.getElementById('auth-main-panel');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const regRole = document.getElementById('reg-role');
+
+      let lastTrigger = null;
+
+      function openAuthModal({ tab = 'login', role = '' } = {}) {
+        lastTrigger = document.activeElement;
+        if (!mainPanel.classList.contains('hidden')) {
+          if (tab === 'register') {
+            tabRegister.click();
+            if (role && regRole) regRole.value = role;
+          } else {
+            tabLogin.click();
+          }
+        }
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        closeBtn.focus();
+      }
+
+      function closeAuthModal() {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.getElementById('navSignInBtn').addEventListener('click', () => {
+        openAuthModal({ tab: 'login' });
+      });
+      document.getElementById('heroDonateBtn').addEventListener('click', () => {
+        openAuthModal({ tab: 'register', role: 'donor' });
+      });
+      document.getElementById('heroClaimBtn').addEventListener('click', () => {
+        openAuthModal({ tab: 'register', role: 'ngo' });
+      });
+
+      closeBtn.addEventListener('click', closeAuthModal);
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeAuthModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeAuthModal();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+/* ==========================================================================
+   MealBridge: Green Civic UI + Food Donation Background + Glassmorphism
+   Note: the Tailwind CDN injects its reset AFTER this file, so component
+   selectors are doubled up (e.g. .btn.btn-primary) to win on specificity.
+   ========================================================================== */
+
+:root {
+  --emerald: #059669;
+  --emerald-hover: #047857;
+  --forest: #065F46;
+  --forest-deep: #064E3B;
+  --mint: #D1FAE5;
+  --mint-bright: #6EE7B7;
+  --whatsapp: #16A34A;
+  --whatsapp-hover: #15803D;
+  --charcoal: #1C1917;
+  --gray: #4B5563;
+  --border-subtle: rgba(255, 255, 255, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.90);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease: 180ms ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  min-height: 100vh;
+  color: var(--charcoal);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  background-color: #062C22;
+  background-image:
+    linear-gradient(rgba(6, 78, 59, 0.78), rgba(6, 44, 34, 0.85)),
+    url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+
+/* Preflight resets heading weight, so set it with a class-level selector */
+h1.hero-title,
+#how-title {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+#join h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- Page chrome ---------- */
+.masthead {
+  background: rgba(6, 44, 34, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.nav-link:hover {
+  color: #FFFFFF;
+  border-bottom-color: var(--mint-bright);
+}
+
+.accent {
+  color: var(--mint-bright);
+}
+
+.site-footer {
+  background: rgba(6, 44, 34, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(236, 253, 245, 0.85);
+}
+
+/* ---------- Glassmorphic Surfaces ---------- */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+  border-radius: 0.875rem;
+  color: var(--charcoal);
+}
+
+.card.card-hover {
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.card.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(5, 150, 105, 0.55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+.card-glass-dark {
+  background: rgba(6, 44, 34, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 250, 229, 0.24);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  border-radius: 0.875rem;
+  color: #FFFFFF;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  font-weight: 800;
+  color: var(--forest);
+  background-color: var(--mint);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  font-size: 0.925rem;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), transform var(--ease), opacity var(--ease);
+}
+
+.btn.btn-primary {
+  background-color: var(--emerald);
+  color: #FFFFFF;
+  border: 1px solid var(--emerald);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.btn.btn-primary:hover:not(:disabled) {
+  background-color: var(--emerald-hover);
+  border-color: var(--emerald-hover);
+}
+
+.btn.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--forest);
+  border: 1px solid var(--forest);
+}
+
+.btn.btn-secondary:hover:not(:disabled) {
+  background-color: var(--forest);
+  color: #FFFFFF;
+}
+
+.masthead .btn.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+.masthead .btn.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.btn.btn-hero-glass {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--forest-deep);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.btn.btn-hero-glass:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn.btn-whatsapp,
+a[href^="https://wa.me/"].btn.btn-primary {
+  background-color: var(--whatsapp);
+  border-color: var(--whatsapp-hover);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+}
+
+.btn.btn-whatsapp:hover:not(:disabled),
+a[href^="https://wa.me/"].btn.btn-primary:hover:not(:disabled) {
+  background-color: var(--whatsapp-hover);
+  border-color: #166534;
+}
+
+.btn.btn-google {
+  background-color: #FFFFFF;
+  color: #1F2937;
+  border: 1px solid #D1D5DB;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn.btn-google:hover:not(:disabled) {
+  background-color: #F9FAFB;
+  border-color: #9CA3AF;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Spinner shown while a button is in its loading state */
+.btn.is-loading::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn.btn-google.is-loading::before,
+.btn.btn-secondary.is-loading::before {
+  border-color: rgba(6, 95, 70, 0.25);
+  border-top-color: var(--emerald);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Trust & Info Badges ---------- */
+.badge-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  background-color: var(--mint);
+  border: 1px solid rgba(6, 95, 70, 0.2);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--forest);
+}
+
+/* FSSAI Veg / Non-Veg utility badges + automatic styling for ngo.js food pills */
+.fssai-veg,
+#availableFeed article.card span.bg-green-100 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #ECFDF5;
+  color: #166534;
+  border: 1px solid #16A34A;
+}
+
+.fssai-veg::before,
+#availableFeed article.card span.bg-green-100::before {
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23FFFFFF' stroke='%2315803D' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='3.6' fill='%2315803D'/%3E%3C/svg%3E");
+}
+
+.fssai-nonveg,
+#availableFeed article.card span.bg-red-100 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #DC2626;
+}
+
+.fssai-nonveg::before,
+#availableFeed article.card span.bg-red-100::before {
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23FFFFFF' stroke='%23B91C1C' stroke-width='1.5'/%3E%3Cpolygon points='8,3.6 12.2,11.6 3.8,11.6' fill='%23B91C1C'/%3E%3C/svg%3E");
+}
+
+/* Status pills: Available (emerald), Claimed (amber), Picked Up (deep slate teal) */
+.status-available,
+#listingsContainer article.card span.bg-amber-100 {
+  background-color: #D1FAE5;
+  color: #065F46;
+  border: 1px solid rgba(5, 150, 105, 0.35);
+}
+
+.status-claimed,
+#listingsContainer article.card span[class*="text-[#9A3412]"],
+#myClaimsFeed article.card span[class*="text-[#9A3412]"] {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid rgba(217, 119, 6, 0.38);
+}
+
+.status-picked-up,
+#listingsContainer article.card span[class*="text-[#115E59]"],
+#myClaimsFeed article.card span[class*="bg-[#115E59]"] {
+  background-color: #0F766E;
+  color: #FFFFFF;
+  border: 1px solid #115E59;
+}
+
+/* Servings & Deadline pills + listing card hierarchy */
+.servings-pill,
+#availableFeed article.card div.space-y-1 > p:first-child,
+#listingsContainer article.card div.space-y-1 > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.deadline-pill,
+#availableFeed article.card div.space-y-1 > p:nth-child(2),
+#listingsContainer article.card div.space-y-1 > p:nth-child(2) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.45rem;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: var(--forest-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+#listingsContainer article.card,
+#availableFeed article.card,
+#myClaimsFeed article.card {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+#listingsContainer article.card:hover,
+#availableFeed article.card:hover,
+#myClaimsFeed article.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(5, 150, 105, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+#listingsContainer article.card h3,
+#availableFeed article.card h3,
+#myClaimsFeed article.card h3 {
+  font-size: 1.075rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+}
+
+#listingsContainer article.card div.space-y-1,
+#availableFeed article.card div.space-y-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+/* ---------- Modal ---------- */
+.modal-card {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+/* ---------- Forms ---------- */
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #CBD5E1;
+  border-radius: 0.55rem;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+
+/* ---------- Divider ---------- */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: #D1D5DB;
+}
+
+/* ---------- Tabs ---------- */
+.tab-btn {
+  flex: 1;
+  padding: 0.75rem;
+  font-weight: 700;
+  color: var(--gray);
+  border-bottom: 1px solid #E5E7EB;
+  transition: color var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--forest);
+  border-bottom-color: var(--emerald);
+  box-shadow: inset 0 -2px 0 var(--emerald);
+}
+
+/* ---------- Filter pills (NGO dashboard) ---------- */
+#foodFilter button {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+
+#foodFilter button[aria-pressed="true"] {
+  background-color: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+#foodFilter button[aria-pressed="false"] {
+  background-color: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--forest);
+}
+
+#foodFilter button[aria-pressed="false"]:hover {
+  background-color: #FFFFFF;
+  border-color: var(--emerald);
+}
+
+/* ---------- Alerts (class names are set by auth.js / donor.js / ngo.js) ---------- */
+.alert {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.55rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.alert.alert-error   { color: #991B1B; background-color: #FEF2F2; border-color: #FECACA; }
+.alert.alert-warning { color: #92400E; background-color: #FFFBEB; border-color: #FCD34D; }
+.alert.alert-success { color: var(--forest); background-color: #ECFDF5; border-color: #A7F3D0; }
+
+/* ---------- Accessibility ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--mint-bright);
+  outline-offset: 2px;
+}
+
+.card a:focus-visible,
+.card button:focus-visible {
+  outline-color: var(--emerald);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
